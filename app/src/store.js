@@ -1,7 +1,7 @@
 // Progress lives in this browser (localStorage). SRS = SM-2-lite.
 import { useSyncExternalStore } from "react";
 const KEY = "beyt-v1"; const DAY = 86400000;
-const blank = () => ({ known: {}, lessonsDone: {}, xp: 0, days: [], read: {}, fal: [], drills: 0, settings: { theme: "light", size: 1, showRu: true, muted: false, layout: "pair" } });
+const blank = () => ({ known: {}, lessonsDone: {}, xp: 0, days: [], read: {}, fal: [], drills: 0, settings: { theme: "light", size: 1, showRu: true, muted: false, layout: "pair", translit: true } });
 let state = (() => { try { return { ...blank(), ...JSON.parse(localStorage.getItem(KEY) || "{}") }; } catch { return blank(); } })();
 state.settings = { ...blank().settings, ...(state.settings || {}) };
 const subs = new Set();

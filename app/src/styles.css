@@ -241,3 +241,13 @@ a { color: var(--lapis); }
 .set input[type=range] { width: 100%; accent-color: var(--turq); }
 .code { width: 100%; font: .8rem ui-monospace, monospace; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* transliteration under each word (like an interlinear) */
+.with-tl .w { display: inline-flex; flex-direction: column; align-items: center; vertical-align: top; padding: 0 1px; line-height: 1.55; }
+.with-tl .w .tl { font: 500 calc(.62rem * var(--fs, 1) + .12rem)/1.15 var(--sans); color: var(--turq, #1b7f86); direction: ltr; unicode-bidi: isolate; letter-spacing: .01em; margin-top: -.15em; white-space: nowrap; }
+.with-tl .mesra { line-height: 2; }
+.with-tl.arabic .w .tl { color: var(--muted); }
+/* with transliteration a hemistich is ~twice as wide: one hemistich per row, the second set off like in a stacked manuscript */
+.with-tl .pair { grid-template-columns: 1fr; }
+.with-tl .pair .mesra:first-child { text-align: right; text-align-last: auto; }
+.with-tl .pair .mesra:last-child { text-align: left; text-align-last: auto; padding-right: 2.2em; }

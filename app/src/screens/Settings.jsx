@@ -9,6 +9,7 @@ export default function Settings() {
       <h1 className="title">Настройки</h1>
       <div className="set"><span>Тема</span>{seg("theme", [["light", "Светлая"], ["dark", "Ночная"], ["auto", "Как в системе"]], s.theme)}</div>
       <div className="set"><span>Звук<small>Озвучка слов и бейтов</small></span>{seg("muted", [[false, "Вкл."], [true, "Выкл."]], !!s.muted)}</div>
+      <div className="set"><span>Произношение латиницей</span>{seg("translit", [[true, "Под словами"], [false, "Скрыть"]], s.translit)}</div>
       <div className="set"><span>Бейт</span>{seg("layout", [["pair", "Два мисра в ряд"], ["stack", "Столбиком"]], s.layout)}</div>
       <div className="set col"><span>Размер текста</span><input type="range" min="0.8" max="1.6" step="0.1" value={s.size} onChange={(e) => setSetting("size", +e.target.value)} />
         <Fa size={1.6 * s.size}>بشنو این نی چون شکایت می‌کند</Fa></div>
