@@ -16,7 +16,7 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ["*.{js,css,html,svg,png}", "assets/*", "data/*.json"],
-        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 24 * 1024 * 1024,
         runtimeCaching: [
           { urlPattern: /\/audio\/.+\.mp3$/, handler: "CacheFirst", options: { cacheName: "beyt-audio-v1", rangeRequests: true, expiration: { maxEntries: 6000 } } },
         ],
